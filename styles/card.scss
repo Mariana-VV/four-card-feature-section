@@ -1,0 +1,44 @@
+@use "./variables.scss" as *;
+@use "./mixins.scss" as *;
+
+.card {
+  padding: 28px 32px;
+  border-radius: 8px;
+  width: 350px;
+  height: 250px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+
+  &__title {
+    @include text-preset-3;
+    color: $grey500;
+  }
+
+  &__text {
+    @include text-preset-5;
+    color: $grey400;
+    margin-top: 6px;
+  }
+
+  & img {
+    width: 64px;
+    height: 64px;
+    margin-top: 32px;
+    margin-left: auto;
+  }
+}
+
+$colors: $cyan, $red, $orange, $blue;
+
+.card {
+  @for $i from 1 through length($colors) {
+    &:nth-child(#{$i}) {
+      border-top: 7px solid nth($colors, $i);
+    }
+  }
+}
+
+@include onMobile {
+  .card {
+    width: 314px;
+  }
+}
